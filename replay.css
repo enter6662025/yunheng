@@ -1,0 +1,165 @@
+/* Match the project palette and scope replay layout to its workspace. */
+.cloud-replay {
+    --replay-muted: #455f7b;
+    --replay-mint: #a1f4db;
+    line-height: 1.55;
+    padding-block: clamp(25px, 4vw, 51px) 32px;
+}
+.cloud-replay .replay-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; }
+.cloud-replay h1, .cloud-replay h2, .cloud-replay h3, .cloud-replay p { margin: 0; }
+.cloud-replay a { color: var(--blue); text-underline-offset: 4px; }
+.cloud-replay button, .cloud-replay select, .cloud-replay input { font: inherit; }
+.cloud-replay button { cursor: pointer; }
+.cloud-replay button:disabled { cursor: default; opacity: .45; }
+.cloud-replay :is(a, button, select, input, summary):focus-visible { outline: 2px solid #62a9de; outline-offset: 3px; }
+
+.cloud-replay .heading { display: flex; align-items: end; justify-content: space-between; gap: 16px 24px; margin-block-end: 22px; }
+.cloud-replay .heading h1 { font-size: clamp(2.2rem, 5vw, 4.1rem); line-height: 1.12; letter-spacing: -.05em; }
+.cloud-replay .heading p:not(.replay-kicker) { max-width: 45ch; margin-block-start: 8px; color: var(--replay-muted); font-size: .94rem; }
+.cloud-replay .filters { display: flex; gap: 8px; }
+.cloud-replay .filters label { display: grid; gap: 3px; color: var(--replay-muted); font-size: .8rem; }
+.cloud-replay .filters select { min-height: 37px; padding: 4px 23px 4px 8px; border: 1px solid #c4d6e1; border-radius: 7px; background: white; color: var(--ink); }
+
+.cloud-replay .columns { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(288px, 1fr); gap: 15px; }
+.cloud-replay .screen, .cloud-replay .case-record, .cloud-replay #replay-comparison, .cloud-replay details { border-radius: 17px; }
+.cloud-replay .screen {
+    padding: clamp(14px, 2.25vw, 29px);
+    border: 1px solid #244a5e;
+    background:
+        radial-gradient(ellipse at 84% 11%, #2c67774d, transparent 59%),
+        radial-gradient(circle, #8fc3d72b .8px, transparent 1px) 0 0 / 16px 16px,
+        var(--navy);
+    color: #f6fbff;
+    box-shadow: 0 14px 32px #17394928;
+}
+.cloud-replay .screenhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cloud-replay .screenhead > span { display: inline-flex; align-items: center; gap: 7px; font-size: .79rem; color: #c6deeb; }
+.cloud-replay .screenhead i { width: 7px; height: 7px; border-radius: 50%; background: #8de6c9; box-shadow: 0 0 8px #8de6c96e; }
+.cloud-replay .screenhead output { color: #adf6dc; font: 650 clamp(1rem, 2vw, 1.36rem) "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.cloud-replay .screen h2 { min-height: 1.3em; font-size: clamp(1.24rem, 2.65vw, 2.05rem); line-height: 1.28; margin-block: 10px 15px; letter-spacing: -.02em; }
+
+.cloud-replay .stage-space { display: grid; min-width: 0; }
+.cloud-replay .stage-space > div { grid-area: 1 / 1; min-width: 0; }
+.cloud-replay .stage-space > [aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
+.cloud-replay .hosts { display: grid; grid-template-columns: minmax(0, 1fr) clamp(29px,7vw,60px) minmax(0, 1fr); }
+.cloud-replay .host { min-width: 0; padding: clamp(6px, 1.18vw, 14px); border: 1px solid #547b9183; border-radius: 11px; background: #142f42; }
+.cloud-replay .host h3 { display: flex; justify-content: space-between; align-items: center; gap: 1px 8px; flex-wrap: wrap; min-height: 23px; margin-bottom: 8px; color: #bfdbe9; font-size: .81rem; }
+.cloud-replay .host h3 > span { color: #a3dfc9; font-size: .72rem; font-weight: 550; }
+.cloud-replay .shared-host { border-color: #4f9b8d85; background: #153745; }
+.cloud-replay .node {
+    min-height: clamp(62px, 6.1vw, 76px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 0 5px;
+    position: relative;
+    padding: 8px 9px 10px;
+    border: 1px solid #527b9196;
+    border-radius: 8px;
+    background: #224658;
+    overflow: hidden;
+}
+.cloud-replay .node + .node { margin-block-start: 7px; }
+.cloud-replay .node small { grid-column: 1 / -1; color: #bad5e2; font-size: .71rem; }
+.cloud-replay .node strong { font-size: clamp(.8rem, 1.5vw, 1rem); }
+.cloud-replay .node.hot { border-color: #e8a373; background: #604333; }
+.cloud-replay .node.hot small { color: #ffd0a6; }
+.cloud-replay .node.allocated { box-shadow: 0 0 0 1px #94f2ca50; }
+.cloud-replay .node em { justify-self: end; color: var(--replay-mint); font: 700 .72rem Consolas, monospace; white-space: nowrap; }
+.cloud-replay .quota-line { position: absolute; inset: auto 0 0; height: 3px; background: #a2f4d3; transform: scaleX(var(--quota, 0)); transform-origin: left center; }
+.cloud-replay .wire {
+    align-self: start;
+    margin-block-start: calc(clamp(6px, 1.18vw, 14px) + 60px);
+    color: #aed8e8;
+    font-size: .69rem;
+    text-align: center;
+    line-height: 1;
+}
+.cloud-replay .wire i { display: block; position: relative; height: 1px; margin: 6px 2px 0; background: currentColor; }
+.cloud-replay .wire i::after { content: ""; position: absolute; inset: -3px 0 auto auto; width: 6px; height: 6px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+.cloud-replay #replay-topology[data-overloaded="true"] .wire { color: #ffcf9e; }
+
+.cloud-replay .playback { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-block: 18px 11px; }
+.cloud-replay .playback button { min-height: 37px; padding: 4px 10px; border: 1px solid #52819690; border-radius: 7px; background: #2a5165; color: #eaf5fa; font-size: .83rem; }
+.cloud-replay .playback #replay-play { min-width: 6.2em; border-color: transparent; background: #a7efd4; color: #12382f; font-weight: 720; }
+.cloud-replay .playback button:hover:not(:disabled) { border-color: #a4e5e5; }
+.cloud-replay .scrub { --progress: 0%; position: relative; min-width: 0; }
+.cloud-replay .scrub-track { position: absolute; inset: 50% 6px auto; height: 4px; transform: translateY(-50%); border-radius: 8px; background: #486775; pointer-events: none; }
+.cloud-replay .scrub-fill { position: absolute; inset: 0 auto 0 0; width: var(--progress); border-radius: inherit; background: #84ddb8; }
+.cloud-replay .scrub-thumb { position: absolute; top: 50%; left: var(--progress); width: 12px; height: 12px; transform: translate(-50%,-50%); border-radius: 50%; background: #cdfde8; box-shadow: 0 0 0 3px #8bf2cc39; }
+.cloud-replay #replay-markers span { position: absolute; top: -1px; width: 1px; height: 6px; background: #a5c6ce; }
+.cloud-replay #replay-markers .major { height: 10px; top: -3px; background: #f8b680; }
+.cloud-replay .scrub input { display: block; width: 100%; height: 29px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.cloud-replay .scrub input::-webkit-slider-thumb { appearance: none; width: 12px; height: 25px; background: transparent; }
+.cloud-replay .scrub input::-moz-range-thumb { width: 12px; height: 25px; border: 0; background: transparent; }
+.cloud-replay .phase-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-top: 10px; border-top: 1px solid #416474; }
+.cloud-replay .phase-nav button { padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; color: #c9e0eb; background: transparent; font-size: .82rem; white-space: nowrap; }
+.cloud-replay .phase-nav button:is(:hover, [aria-pressed="true"]) { background: #315a6f; color: #f8fdff; border-color: #58819685; }
+
+.cloud-replay .case-record, .cloud-replay #replay-comparison, .cloud-replay details { padding: clamp(13px, 1.8vw, 24px); border: 1px solid var(--line); background: #fff; }
+.cloud-replay .case-record { min-width: 0; display: flex; flex-direction: column; }
+.cloud-replay .replay-kicker { margin-block-end: 6px; color: var(--replay-muted); font-size: .76rem; font-weight: 650; }
+.cloud-replay .record-copy { min-height: 114px; }
+.cloud-replay .record-copy h2 { margin: 4px 0 5px; font-size: clamp(1.08rem, 1.8vw, 1.42rem); line-height: 1.33; }
+.cloud-replay .record-copy p, .cloud-replay .note, .cloud-replay details p { color: var(--replay-muted); font-size: .87rem; }
+.cloud-replay .case-record > h3 { font-size: .88rem; margin: 4px 0 8px; }
+.cloud-replay #replay-timeline { min-height: 137px; margin: 0 0 12px; padding: 0; list-style: none; display: grid; align-content: start; gap: 3px; }
+.cloud-replay #replay-timeline li { display: grid; grid-template-columns: 4.1em minmax(0, 1fr); gap: 3px; padding: 3px 5px; border-inline-start: 2px solid var(--line); color: var(--replay-muted); font-size: .75rem; }
+.cloud-replay #replay-timeline .observation-empty { display: block; }
+.cloud-replay #replay-timeline li.active { border-color: #2e7b9c; background: #ebf6fa; color: var(--ink); }
+.cloud-replay #replay-timeline .has-warning.active { border-color: #c4794d; background: #fcf2ea; }
+.cloud-replay .observation-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cloud-replay .goal { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3px; }
+.cloud-replay .goal span { font-weight: 650; font-size: .84rem; }
+.cloud-replay .goal b { font-size: 1.45rem; color: #1d6d83; line-height: 1; }
+.cloud-replay .goal p { grid-column: 1 / -1; color: var(--replay-muted); font-size: .74rem; }
+
+.cloud-replay .metrics { display: grid; grid-template-columns: 1.55fr 1fr 1fr; align-content: center; gap: 7px; margin-block: 20px 14px; }
+.cloud-replay .metrics div { padding: clamp(8px, 1.9vw, 17px); border: 1px solid #527b9196; border-radius: 9px; background: #224658; color: #c2dde9; font-size: .82rem; }
+.cloud-replay .metrics b { display: block; color: #fff; font-size: clamp(1.2rem, 3vw, 2.75rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cloud-replay .metrics div:first-child b { color: var(--replay-mint); }
+.cloud-replay #replay-outcome > p { font-size: .81rem; color: #c2dde9; }
+.cloud-replay #replay-comparison, .cloud-replay details { margin-block: 14px; }
+.cloud-replay .comparison-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-block-end: 11px; }
+.cloud-replay .comparison-head h2 { font-size: 1.09rem; }
+.cloud-replay .comparison-head span { color: var(--replay-muted); font-size: .78rem; }
+.cloud-replay .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.cloud-replay .replay-plan { padding: 12px 14px; border-radius: 8px; background: #f0f5f8; }
+.cloud-replay .replay-plan:last-child, .cloud-replay tr.featured { background: #e4f2fa; }
+.cloud-replay .replay-plan p { margin: 5px 0; }
+.cloud-replay .replay-plan small { color: var(--replay-muted); }
+.cloud-replay .note { margin-block-start: 9px; }
+.cloud-replay .table-wrap { overflow: auto; }
+.cloud-replay table { width: 100%; min-width: 0; border-collapse: collapse; font-size: .82rem; white-space: nowrap; }
+.cloud-replay caption { text-align: left; color: var(--replay-muted); }
+.cloud-replay th, .cloud-replay td { padding: 9px; border-top: 0; border-bottom: 1px solid var(--line); text-align: right; }
+.cloud-replay th:first-child { text-align: left; }
+.cloud-replay td.warning { color: #9b4528; }
+.cloud-replay summary { cursor: pointer; font-weight: 690; }
+.cloud-replay details { padding-block: 13px; overflow-wrap: anywhere; }
+.cloud-replay details p { margin-block: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .cloud-replay .node { transition: border-color 320ms ease, background-color 320ms ease, box-shadow 320ms ease; }
+    .cloud-replay .quota-line { transition: transform 560ms cubic-bezier(.22,.73,.24,1); }
+    .cloud-replay .wire { transition: color 420ms ease; }
+    .cloud-replay .stage-space > div { transition: opacity 230ms ease; }
+}
+@media (max-width: 900px) {
+    .cloud-replay .columns { grid-template-columns: minmax(0, 1fr); }
+    .cloud-replay .record-copy { min-height: 0; }
+    .cloud-replay #replay-timeline { min-height: 117px; }
+}
+@media (max-width: 560px) {
+    .cloud-replay .heading { display: grid; }
+    .cloud-replay .host h3 { display: block; min-height: 2.4em; }
+    .cloud-replay .host h3 span { display: block; font-size: .67rem; }
+    .cloud-replay .node { grid-template-columns: minmax(0, 1fr); padding-inline: 5px; min-height: 72px; }
+    .cloud-replay .node em { grid-row: 3; justify-self: start; min-height: 1em; }
+    .cloud-replay .wire { margin-block-start: 69px; }
+    .cloud-replay .playback { gap: 5px; }
+    .cloud-replay .playback button { padding-inline: 6px; }
+    .cloud-replay .phase-nav button { font-size: .74rem; }
+    .cloud-replay .plans { grid-template-columns: minmax(0, 1fr); }
+}
