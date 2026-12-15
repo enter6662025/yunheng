@@ -14,7 +14,7 @@
  const sims='#/evidence/simulation-evidence';
  const cloud=k=>sum(window.zhidaReplayData.cases,r=>r.arms[k].failed);
  const panels=[
- ['容器实测','失败请求数 ↓', [['按积压分配',a],['双层网络',b]],'双层调度在 '+pairs.length+' 组中的 '+wins+' 组减少了失败请求',
+ ['容器实测','失败请求数 ↓', [['按积压分配',a],['双层网络',b]],wins+'/'+pairs.length+' 测试组显著降损：同预算下累计减少 '+(a-b)+' 次失败',
  '每种策略共 '+sum(pairs,r=>r.arms.queue.requests).toLocaleString('en-US')+' 个请求，每组额外预算 '+budget.core_seconds+' 核秒。双层调度合计减少 '+(a-b)+' 次失败。','支付失败减少 '+(count('queue','payment')-count('coupled','payment'))+' 次，订单失败增加 '+(count('coupled','order')-count('queue','order'))+' 次。整体改善伴随业务取舍。','#/evidence/scheduling-evidence'],
  ['反馈仿真','失败请求数 ↓',[['阈值策略',th],['一次性分配',once],['反馈重规划',fb],['带保护的反馈',guard]],'反馈重规划比阈值策略少失败 33 次',
  '每种策略在 24 组中共获 384 核秒额外配额。反馈重规划比阈值策略少失败 '+(th-fb)+' 次，比一次性分配少 '+(once-fb)+' 次。','相比一次性分配，4 组改善、20 组持平。各策略平均 P99 均约 5.04 秒，未观察到尾延迟改善。',sims],

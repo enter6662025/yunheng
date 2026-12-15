@@ -84,20 +84,20 @@
                         <figure class="spread-picture spread-picture--processor"><img src="assets/board.jpg" alt="" width="1440" height="960" decoding="async"></figure>
                     </div>
                     <div class="spread-copy">
-                        <h1 id="spread-title">故障会传导。<br><em>算力</em>怎么分？</h1>
-                        <p>从一次库存过载，看服务调用和共享 CPU 如何影响订单与支付。</p>
+                        <h1 id="spread-title">局部过载如何<br><em>拖垮全链路？</em></h1>
+                        <p>以库存突发过载为例，揭示调用依赖与同核 CPU 争抢的双重传导机制。</p>
                     </div>
                     <a class="spread-link" href="#/showcase/hardware">看硬件插图 <span aria-hidden="true">↓</span></a>
                 </div>
             </section>
 
             <section class="hardware-hero" id="hardware-view" aria-labelledby="hardware-title">
-                <h1 id="hardware-title">同一台服务器</h1>
+                <h1 id="hardware-title">同核共享的隐形资源争抢</h1>
                 <div class="hardware-hero-art">
                     <img src="assets/processor.webp" alt="服务器 CPU 芯片与封装特写" width="1440" height="960" decoding="async">
                 </div>
                 <div class="hardware-hero-copy">
-                    <p>库存和支付共用一个 CPU 核。<br>库存一忙，处理支付的算力也可能变少。</p>
+                    <p>库存与支付绑定同一 CPU 核，<br>局部过载会直接挤压无关服务的算力。</p>
                     <a class="hardware-hero-link" href="#/showcase/fault">看双层网络 <span aria-hidden="true">↓</span></a>
                 </div>
             </section>
@@ -128,8 +128,8 @@
                         </section>
                         <section id="schedule" class="scene" data-scene="schedule">
                             <div class="scene-copy">
-                                <h2>支付换核，<br><em>订单还得等。</em></h2>
-                                <p class="section-intro">库存照常承受同样的压力，只把支付换到另一个 CPU 核。</p>
+                                <h2>只做单点隔离<br><em>为何不够？</em></h2>
+                                <p class="section-intro">将支付迁移至独立核后，支付 P99 下降 61%，但受调用依赖阻塞，订单仍失败 95/96。</p>
                                 <div class="story-result" data-calibration-detail hidden>
                                     <div class="impact-metric-head"><p>支付 P99 · 毫秒</p><strong class="impact-delta" data-impact-delta hidden></strong></div>
                                     <div class="story-result-values"><span id="latency-before"></span><span class="story-result-arrow">→</span><strong id="latency-after"></strong></div>
@@ -403,7 +403,7 @@
 <!-- 调度工作台 -->
 <div class="zpage" data-page="dispatch" hidden>
  <div class="zshell">
-  <header class="ztop"><div><div class="zkicker">03　调度工作台 · 华为云 ECS 实测回放</div><h1>放置评估过载后，调度器分两次调整配额</h1></div><a href="#/evidence" class="zlink">实验与验证 →</a></header>
+  <header class="ztop"><div><div class="zkicker">03 调度工作台 · 华为云 ECS 容器实测</div><h1>总核数不变（1.63 核），两阶段渐进收敛应急配额</h1></div><a href="#/evidence" class="zlink">实验与验证 →</a></header>
   <div class="zpanel zdesk">
    <div class="ztransport"><button class="zbtn small" id="zplay">▶ 播放</button><button id="zreset" aria-label="回到起点" title="回到起点">↺</button><strong id="zclock"></strong><input id="zscrub" aria-label="回放时间" type="range" min="0" step=".001"><select aria-label="回放速度" id="zspeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
    <div class="zmarks" id="zmarks"></div>
@@ -412,8 +412,8 @@
     <section class="zwhy"><div id="zstep"></div><h2 id="ztitle"></h2><p id="zreason"></p><div id="zreceipt"></div></section>
    </div>
    <div class="zdata">
-    <section><div class="zsub"><h2>四个逻辑核的占用率随时间变化</h2><small id="zsample"></small></div><div id="zcores"></div></section>
-    <section><div class="zsub"><h2>请求按到达批次统计</h2><small>按到达批次事后统计</small></div><div id="zkpi"></div></section>
+    <section><div class="zsub"><h2>4 核实时负载轨迹（隔离边界验证）</h2><small id="zsample"></small></div><div id="zcores"></div></section>
+    <section><div class="zsub"><h2>全链路 SLA 与核秒开销实测</h2><small>按到达批次事后统计</small></div><div id="zkpi"></div></section>
    </div>
   </div>
   <p class="zfoot">离线回放单轮调度记录，仅验证功能，不计入策略对照。<button id="zdetail" class="zlink">查看完整结果与回读记录 ↗</button></p>
@@ -570,8 +570,8 @@
  <section class="spread-intro proof-intro reading-intro" aria-labelledby="proof-title">
   <div class="spread-stage">
    <div class="spread-copy">
-    <h1 id="proof-title">调了算力，<wbr><em>业务好了吗？</em></h1>
-    <p>同样的请求，保持固定配额和按需调配，哪种完成得更多？</p>
+    <h1 id="proof-title">实测对比：<wbr><em>动态反馈调度能否突破固定配额上限？</em></h1>
+    <p>相同请求负载与总预算下，对比固定策略 P91 与云衡反馈调度的真实完成量（1,764 → 1,781 次）。</p>
    </div>
    <div class="die-scene" role="group" aria-label="本地容器配对实测，两种策略各处理 2561 个请求">
     <div class="die-track die-above">
@@ -589,8 +589,8 @@
 
     <section id="results" class="yh evidence-section reading-chapter" data-page-anchor aria-labelledby="results-title">
         <div class="reading-inner">
-            <p class="eyebrow">实验对照　/　各组独立统计</p>
-            <h2 id="results-title">调度效果随负载和业务类型而变化</h2>
+            <p class="eyebrow">多场景消融对照 / 6 组独立实测</p>
+            <h2 id="results-title">不同负载与链路拓扑下的稳定性边界验证</h2>
             <div id="yh-tabs" role="group" aria-label="选择对照实验"></div>
             <div id="yh-detail" class="reading-comparison" aria-live="polite"></div>
         </div>

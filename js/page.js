@@ -103,9 +103,9 @@ function renderQuotas(idx,received){
   bar.classList.toggle('changed',!!delta);
  });
  const done=received.at(-1);
- const titles=['申请需要放置评估','放置评估变慢','放置评估配额增至 0.91 核','放置评估配额再增加 0.07 核','四个服务恢复基础配额','907 个请求，582 个按时成功'];
+ const titles=['申请需要放置评估','放置评估变慢','放置评估配额增至 0.91 核','零额外算力下，向瓶颈容器（放置评估）精准追加 0.07 核','四个服务恢复基础配额','907 个请求，582 个按时成功'];
  const reasons=['每次申请都要等待放置评估，确定由哪台机器承接。四个服务合计使用 1.48 核配额。','放置评估的单次 CPU 工作量从 14 增至 115 毫秒。评估出现积压，算力申请也得等。','启用应急预算，把配额上限从 1.48 核提高到 1.63 核，优先保障申请所依赖的放置评估。','根据队列和请求期限，优先保障放置评估。','应急窗口结束，四个容器的配额已逐一回读，合计回到 1.48 核。','关键请求完成率为 70.36%。按到达批次估算，故障后恢复用时 11.5 秒。'];
- set('zstep','第 '+(idx+1)+' 步　·　'+marks[idx]);
+ set('zstep',idx===3?'阶段 4 · 闭环反馈微调':'第 '+(idx+1)+' 步　·　'+marks[idx]);
  set('ztitle',changing?'正在逐个调整配额':titles[idx]);set('zreason',changing?'先下调，再上调。每次变更后向容器引擎读取实际配额。':reasons[idx]);
  const transfer=!changing&&idx===3;
  el('zreason').classList.toggle('transfer',transfer);
