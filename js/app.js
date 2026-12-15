@@ -12,12 +12,7 @@ const mechanisms = {
     without_order_inventory_call: "库存故障，订单跳过库存",
     without_retries: "库存故障，失败后不重试",
 };
-const feedbackStrategies = {
-    threshold: "按告警分算力",
-    one_shot: "只分一次算力",
-    feedback: "收到新告警后可再调整",
-    guarded: "证据足够、风险低时才调整",
-};
+
 const topologyStages = {
     healthy: { status: "正常运行", order: "调用库存", inventory: "可响应", payment: "独立请求", paymentCore: "CPU 核 0", placement: "库存与支付共用核 0" },
     fault: { status: "库存过载", order: "调用库存", inventory: "过载", payment: "独立请求", paymentCore: "CPU 核 0", placement: "库存与支付共用核 0" },
@@ -32,7 +27,7 @@ const containerConditions = {
 const replaySteps = {
     healthy_shared: { stage: "healthy", title: "订单和支付都能完成", copy: "订单正常收到库存回复，支付和库存共用一个核。" },
     overload_shared: { stage: "coupling", title: "库存过载，订单请求超时", copy: "订单要等库存回复。支付和库存仍在同一个核上。" },
-    overload_separate: { stage: "schedule", title: "支付变快，订单还在等库存", copy: "库存压力一样，只把支付换到另一核。订单仍需要库存回复。" },
+    overload_separate: { stage: "schedule", title: "支付延迟下降，订单仍在等待库存回复", copy: "库存压力一样，只把支付换到另一核。订单仍需要库存回复。" },
 };
 
 const pages = [...document.querySelectorAll("[data-page]")];
@@ -206,7 +201,7 @@ function scheduleScene() {
 }
 
 function showPage() {
-    const legacy = { "#mechanism": "#/showcase/coupling", "#comparison": "#/decision", "#validation": "#/evidence" };
+    const legacy = { "#/network/quota-decision": "#/algorithm/quota-decision", "#/network": "#/algorithm", "#/home/results": "#/evidence/results", "#/home/trace": "#/evidence/trace", "#/home/principle": "#/algorithm/principle", "#mechanism": "#/case", "#comparison": "#/decision", "#validation": "#/evidence" };
     const hash = legacy[location.hash] ?? location.hash;
     const [, requested, chapter] = hash.split("/");
     const page = pages.find(node => node.dataset.page === requested) ?? pages[0];
@@ -216,6 +211,7 @@ function showPage() {
     workspace.value = currentPage;
     document.querySelectorAll("[data-nav]").forEach(link => markCurrent(link, link.dataset.nav === currentPage, "page"));
     document.documentElement.classList.toggle("showcase-open", currentPage === "showcase");
+    document.documentElement.classList.toggle("reading-open", page.classList.contains("reading-story"));
 
     if (currentPage === "showcase") {
         const target = chapter === "hardware" ? hardwareView : scenes.find(node => node.dataset.scene === chapter);
@@ -227,7 +223,10 @@ function showPage() {
         if (currentPage === "case" && chapter === "case-source") document.getElementById("case-source").open = true;
         if (currentPage === "case") layoutNetwork(networks.evidence.querySelector(".network-graph"));
         const target = chapter ? document.getElementById(chapter) : null;
-        if (target?.matches("[data-page-anchor]") && page.contains(target) && !target.hidden) {
+        if (target?.matches('#records details') && page.contains(target)) {
+            target.open = true;
+            target.scrollIntoView({block:"start",behavior:"instant"});
+        } else if (target?.matches("[data-page-anchor]") && page.contains(target) && !target.hidden) {
             target.scrollIntoView({ block: "start", behavior: switching || !motion.matches ? "instant" : "smooth" });
         } else {
             window.scrollTo({ top: 0, behavior: "instant" });
@@ -259,6 +258,7 @@ document.addEventListener("focusin", event => {
     }
 });
 showPage();
+if (location.hash.split("/")[2]) window.addEventListener("load",showPage,{once:true});
 
 function value(selector, content) {
     document.querySelectorAll(selector).forEach(node => { node.textContent = content; });
@@ -359,7 +359,7 @@ function renderScenario() {
     const vsThreshold = renderFailureDifference("decision-vs-threshold", counts.coupled_plan - counts.threshold);
     const vsSingle = renderFailureDifference("decision-vs-single", counts.coupled_plan - counts.call_only_plan);
     const difference = counts.coupled_plan - counts.threshold;
-    value("#decision-verdict", difference > 0 ? "双层方案没赢过按积压分算力" : difference === 0 ? "两种方案的失败数相同" : "这个场景下，双层方案失败更少");
+    value("#decision-verdict", difference > 0 ? "双层方案的失败次数多于按积压分配" : difference === 0 ? "两种方案的失败数相同" : "这个场景下，双层方案失败更少");
     value("#scenario-note", "这是模拟对照，不是容器实测。双层方案比按积压分算力" + vsThreshold + "，比只看服务调用" + vsSingle + "。");
     renderChart(document.querySelector('[data-chart="decision"]'), groups);
     renderTable(document.querySelector("#strategy-metrics"), groups.map(({ policy, runs }) => [
@@ -369,21 +369,10 @@ function renderScenario() {
 }
 
 function renderFeedback(report) {
-    const { cases, inference, strategies } = report;
-    const initial = inference.initial_probabilities;
-    const updated = inference.updated_probabilities;
-    value("#feedback-inference",
-        `${cases} 组模拟实验里，第一次判对故障类型的有 ${initial.correct} 组，加入后续告警后有 ${updated.correct} 组。`);
-    value("#feedback-score",
-        `Brier 分数用来衡量预测的概率和实际结果有多接近，越低越好。加入后续告警后，分数从 ${decimal.format(initial.brier)} 降到 ${decimal.format(updated.brier)}。`);
-    renderTable(document.querySelector("#feedback-strategies"), Object.entries(feedbackStrategies).map(([id, label]) => {
-        const row = strategies[id];
-        return [label, integer.format(row.failed_total), row.times_reallocated,
-            `${row.better_than_one_shot} / ${row.worse_than_one_shot}`];
-    }));
+    const {strategies}=report;
     value("#feedback-note",
         `多检查新告警、预计收益和风险后，调整次数从 ${strategies.feedback.times_reallocated} 次降到 ${strategies.guarded.times_reallocated} 次。这轮各方案的请求耗时（P99）和恢复时间相同。`);
-    document.querySelector("#feedback-evidence").hidden = false;
+
 }
 
 function showFailureRatio(route) {
@@ -397,18 +386,6 @@ function showLatency(route) {
 function renderContainerPolicies({ budget, pairs }) {
     const roleNames = { order: "订单", payment: "支付", inventory: "库存", catalog: "目录" };
     const profileNames = { order_heavy: "订单较忙", payment_heavy: "支付较忙", mixed: "混合负载" };
-    const summarize = (policy, count) => pairs.reduce((total, pair) => total + count(pair.arms[policy]), 0);
-    const requests = summarize("queue", arm => arm.requests);
-    value("#home-instrument-title", "同预算下的失败请求");
-    value("[data-policy-scope]", `${pairs.length} 组配对实测，每种方案 ${integer.format(requests)} 次请求。`);
-    for (const policy of ["queue", "coupled"]) {
-        value(`[data-policy-total="${policy}"]`, integer.format(summarize(policy, arm => arm.failed)));
-    }
-    for (const role of ["order", "payment", "inventory"]) {
-        const before = summarize("queue", arm => arm.routes[role]);
-        const after = summarize("coupled", arm => arm.routes[role]);
-        value(`[data-policy-tradeoff="${role}"]`, `${integer.format(before)} → ${integer.format(after)}`);
-    }
     value("#policy-budget-note", `每轮额外上限 ${budget.extra_cpu} 核，观察 ${budget.window_seconds} 秒，最多 ${budget.core_seconds} 核秒。`);
     const describeArm = arm => `给${roleNames[arm.target]} · 失败 ${integer.format(arm.failed)}`;
     renderTable(document.querySelector("#policy-pairs"), pairs.map(({ profile, arms }) => [

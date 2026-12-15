@@ -14,8 +14,10 @@
 | 四步总览、六个候选的交互和实验对比 | js/comparisons.js、css/comparisons.css |
 | 双芯片造型、滚动、实验章节 | js/evidence.js、css/evidence.css |
 | 页面路由、案例和仿真 | js/app.js、js/replay.js |
+| 六项实验对照与逐组回放 | js/results.js、css/results.css、data/inference.js |
+| 章节导航 | js/chapters.js、css/chapters.css |
 | 硬件照片 | assets/，可用同名同格式文件替换 |
-| 离线数据 | data/ecs.js、data/preview.js、data/replay.js、data/lab.js |
+| 离线数据 | data/ecs.js、data/preview.js、data/replay.js、data/lab.js、data/inference.js |
 | 页面提供下载的原始记录 | downloads/ |
 
 数据文件采用普通 JavaScript 赋值，方便双击网页时直接读取。脚本按 index.html 底部的顺序加载。更换实验数据时，同步核对页面文案、演示中的算例和下载文件。模型预测与单轮容器回读的含义不同。

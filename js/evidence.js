@@ -1,8 +1,7 @@
 // The evidence chapters keep their original IDs, data bindings and downloads.
 const proof=document.querySelector('.proof-story');
 const proofIntro=proof.querySelector('.proof-intro'),proofStage=proofIntro.querySelector('.spread-stage');
-const proofSections=[proofIntro,...proof.querySelectorAll(':scope > .evidence-section')];
-const proofNav=proof.querySelector('.proof-nav'),proofLinks=[...proofNav.querySelectorAll('a')];
+const proofNav=proof.querySelector('.proof-nav');
 const allowScrollMotion=matchMedia('(prefers-reduced-motion: no-preference)');
 // Side elevations of two logical cores. The material and the lettering stay
 // on separate layers so the second package can face the opposite direction.
@@ -79,24 +78,12 @@ const capStages=[ecs.initial,allocation,feedback,quotas(events.length)];
 el('proof-caps').innerHTML=capStages.map((values,i)=>
  '<div><span>'+['基础配额','应急分配','反馈调配','资源归还'][i]+'</span><b>'+capSum(values)+' <small>核</small></b><i style="--fill:'+100*Number(capSum(values))/Number(capSum(allocation))+'%"></i></div>').join('');
 el('proof-summary').innerHTML=[['总请求',metrics.n,'次'],['按时成功',metrics.ok,'次'],['失败',metrics.failed,'次'],['最大回读延迟',metrics.max_return_late_ms.toFixed(2),'毫秒']].map(([k,v,u])=>'<div>'+k+'<strong>'+v+' <small>'+u+'</small></strong></div>').join('');
-const arms=window.zhidaPreviewData.container_policy.pairs;
-for(const node of proof.querySelectorAll('[data-policy-total]')){
- const key=node.dataset.policyTotal;
- const total=arms.reduce((n,p)=>n+p.arms[key].requests,0);
- const failed=arms.reduce((n,p)=>n+p.arms[key].failed,0);
- const meter=document.createElement('i');
- meter.className='proof-meter';
- meter.setAttribute('aria-hidden','true');
- meter.style.setProperty('--fill',(100*failed/total)+'%');
- node.after(meter);
-}
 const ease=(v,a,b)=>{const n=Math.max(0,Math.min(1,(v-a)/(b-a)));return n*n*(3-2*n)};
 let proofFrame=0;
 function updateProof(){
  proofFrame=0;
  if(proof.hidden)return;
  const offset=proofNav.getBoundingClientRect().bottom;
- const height=innerHeight-offset;
  const pos=proofIntro.getBoundingClientRect();
  const progress=allowScrollMotion.matches?(offset-pos.top)/Math.max(1,pos.height-proofStage.offsetHeight):1;
  proofStage.style.setProperty('--slide-top',ease(progress,0,.57));
@@ -104,17 +91,6 @@ function updateProof(){
  proofStage.style.setProperty('--leader',ease(progress,.57,.73));
  proofStage.style.setProperty('--readout',ease(progress,.63,.83));
  proofStage.style.setProperty('--light',(100*ease(progress,.57,.92))+'%');
- let activeIndex=0;
- proofSections.forEach((part,i)=>{
-  if(!i||part.hidden)return;
-  const box=part.getBoundingClientRect();
-  if(box.top<=offset+height*.48)activeIndex=i;
-  part.classList.toggle('in-frame',box.top<offset+height*.89&&box.bottom>offset);
- });
- proofLinks.forEach((a,i)=>{
-  if(i===activeIndex)a.setAttribute('aria-current','location');
-  else a.removeAttribute('aria-current');
- });
  const travel=Math.max(1,proof.offsetHeight-innerHeight+offset-proofNav.offsetHeight);
  proofNav.style.setProperty('--travel', Math.min(1,Math.max(0,(offset-pos.top)/travel)));
 }

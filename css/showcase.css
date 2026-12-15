@@ -313,3 +313,10 @@
     [data-page="showcase"] #coupling .story-paths > div + div { --entry-delay: 500ms; }
     [data-page="showcase"] #coupling .scene-copy > a { --entry-delay: 610ms; }
 }
+.chapter-nav .to-case { margin-left: auto; color: #ffda93; font-weight: 650; }
+.chapter-nav .to-case:hover { text-decoration: underline; }
+@media (max-width: 580px) {
+    .chapter-nav .shell { gap: 0; width: 96%; }
+    .chapter-nav a { font-size: clamp(11px, 3.15vw, 14px); padding-inline: 4px; }
+    .chapter-nav .to-case { margin-left: 0; }
+}

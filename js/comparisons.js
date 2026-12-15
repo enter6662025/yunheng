@@ -4,8 +4,6 @@
  const fmt=n=>n.toLocaleString('en-US');
  const delta=n=>n>0?'+'+fmt(n):n<0?'−'+fmt(-n):'0';
  const total=key=>local.reduce((acc,r)=>acc+r[key],0);
- const pct=key=>(100*total(key)/total('requests')).toFixed(2)+'%';
- set('cmp-fixed',pct('fixed'));set('cmp-revised',pct('feedback'));
  set('die-orders',fmt(total('fixed')));set('die-pay',fmt(total('feedback')));
  const row=(label,values,cls='')=>'<tr class="'+cls+'"><th scope="row">'+label+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
  const kinds=['混合','申请偏重','查询偏重','合计'];
@@ -15,17 +13,6 @@
    batch:145,unit:'paired traffic trace',gate:'failed',default_policy:'P91',
    columns:{fixed:'P91 successes',feedback:'revised successes',before:'net difference among requests expired before first feedback'},
    pairs:local.map((r,i)=>({...r,traffic:kinds[i]}))},null,2));
- const preview=window.zhidaPreviewData;
- const first=Object.fromEntries(preview.summary.summary.map(r=>[r.policy,r]));
- function simulation(id,report,labels){
-   const best=Math.min(...Object.keys(labels).map(k=>report[k].failed_total));
-   el(id).innerHTML=Object.entries(labels).map(([k,v])=>{
-     const n=report[k].failed_total;
-     return row(v,[fmt(n),k==='threshold'?'基准':delta(n-report.threshold.failed_total)],n===best?'cmp-focus':'');
-   }).join('');
- }
- simulation('cmp-method',first,{no_action:'不干预',threshold:'按积压分配',call_only_plan:'只看服务调用',coupled_plan:'双层网络'});
- simulation('cmp-replan',preview.feedback.strategies,{threshold:'按积压分配',one_shot:'一次性分配',feedback:'反馈调度',guarded:'带保护的反馈调度'});
  const ref=options[0], name=c=>'P'+Math.round(c.caps[1]*100);
  const chosen=options.find(c=>c.caps.every((n,i)=>n===selected[i]));
  const ordered=options.slice().sort((a,b)=>a.caps[1]-b.caps[1]);

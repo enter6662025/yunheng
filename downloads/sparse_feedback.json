@@ -1,0 +1,3915 @@
+{
+  "experiment": "synthetic V0.3/V0.4 with held-out fault timings and request seeds",
+  "initial_at": 21,
+  "replan_at": 29,
+  "sample_fraction": 0.42,
+  "sensor_error_rate": 0.08,
+  "forecast_seeds": [
+    18101,
+    18113
+  ],
+  "max_harm_probability": 0.2,
+  "min_expected_gain": 2.0,
+  "min_fresh_signals": 3,
+  "cases": 24,
+  "fault_labels": [
+    "healthy",
+    "inventory",
+    "payment",
+    "catalog"
+  ],
+  "inference": {
+    "initial_probabilities": {
+      "correct": 9,
+      "brier": 0.6456414902693586
+    },
+    "updated_probabilities": {
+      "correct": 18,
+      "brier": 0.34198894823517256
+    }
+  },
+  "strategies": {
+    "threshold": {
+      "failed_total": 566,
+      "extra_granted_core_seconds_total": 384.0,
+      "mean_extra_used_core_seconds": 13.078156041666666,
+      "times_reallocated": 0,
+      "better_than_one_shot": 1,
+      "same_as_one_shot": 22,
+      "worse_than_one_shot": 1,
+      "mean_p99_seconds": 5.041666666666667,
+      "mean_recovery_seconds": 4.111111111111111,
+      "observed_recoveries": 18
+    },
+    "one_shot": {
+      "failed_total": 548,
+      "extra_granted_core_seconds_total": 384.0,
+      "mean_extra_used_core_seconds": 14.122871833333333,
+      "times_reallocated": 0,
+      "better_than_one_shot": 0,
+      "same_as_one_shot": 24,
+      "worse_than_one_shot": 0,
+      "mean_p99_seconds": 5.041666666666667,
+      "mean_recovery_seconds": 4.111111111111111,
+      "observed_recoveries": 18
+    },
+    "feedback": {
+      "failed_total": 533,
+      "extra_granted_core_seconds_total": 384.0,
+      "mean_extra_used_core_seconds": 13.5426635,
+      "times_reallocated": 16,
+      "better_than_one_shot": 4,
+      "same_as_one_shot": 20,
+      "worse_than_one_shot": 0,
+      "mean_p99_seconds": 5.041666666666667,
+      "mean_recovery_seconds": 4.111111111111111,
+      "observed_recoveries": 18
+    },
+    "guarded": {
+      "failed_total": 546,
+      "extra_granted_core_seconds_total": 384.0,
+      "mean_extra_used_core_seconds": 14.106205166666667,
+      "times_reallocated": 2,
+      "better_than_one_shot": 1,
+      "same_as_one_shot": 23,
+      "worse_than_one_shot": 0,
+      "mean_p99_seconds": 5.041666666666667,
+      "mean_recovery_seconds": 4.111111111111111,
+      "observed_recoveries": 18
+    }
+  },
+  "uniform_brier": 0.75,
+  "guard_reasons": {
+    "keep_is_best": 8,
+    "move": 2,
+    "small_expected_gain": 14
+  },
+  "mean_initial_planning_ms": 1264.7070541631062,
+  "mean_feedback_planning_ms": 1233.2150666661619,
+  "runs": [
+    {
+      "case": 0,
+      "scenario": "balanced",
+      "fault": "healthy",
+      "traffic_seed": 25000,
+      "sensor_seed": 39500,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "errors:inventory": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:payment": false,
+          "errors:order": false
+        },
+        {
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.389446842446112,
+        "inventory": 0.18724137228637477,
+        "payment": 0.3894468424461122,
+        "catalog": 0.03386494282140107
+      },
+      "updated_probabilities": {
+        "healthy": 0.8434062379876885,
+        "inventory": 0.0016008540000664211,
+        "payment": 0.11065188064541931,
+        "catalog": 0.04434102736682569
+      },
+      "ess": 1.3981719312129293,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.19629206847763303,
+      "predicted_harm_probability": 0.0016008540000664211,
+      "initial_planning_ms": 622.6921000052243,
+      "feedback_planning_ms": 573.338899994269,
+      "strategies": {
+        "threshold": {
+          "requests": 892,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 892,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.38,
+          "total_cpu_work_core_seconds": 117.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 892,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 892,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.38,
+          "total_cpu_work_core_seconds": 117.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 892,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 892,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 13.64,
+          "total_cpu_work_core_seconds": 117.98,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 892,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 892,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.38,
+          "total_cpu_work_core_seconds": 117.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 1,
+      "scenario": "balanced",
+      "fault": "inventory",
+      "traffic_seed": 25001,
+      "sensor_seed": 39501,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:payment": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:order": false
+        },
+        {
+          "cpu:order": false,
+          "errors:inventory": true,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "errors:inventory": true,
+          "errors:payment": false
+        },
+        {
+          "cpu:order": false,
+          "errors:order": true,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.10875243319934233,
+        "inventory": 0.7579859998248337,
+        "payment": 0.02578291919836237,
+        "catalog": 0.10747864777746166
+      },
+      "updated_probabilities": {
+        "healthy": 0.00356455779995734,
+        "inventory": 0.9929053222536577,
+        "payment": 7.312768712288387e-06,
+        "catalog": 0.0035228071776727383
+      },
+      "ess": 4.030963031835362,
+      "initial_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 621.470899990527,
+      "feedback_planning_ms": 578.2564000110142,
+      "strategies": {
+        "threshold": {
+          "requests": 909,
+          "failed": 39,
+          "failed_by_route": [
+            23,
+            16,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 137.626917,
+          "adjustments": 1,
+          "hop_timeouts": 129,
+          "retry_attempts": 113
+        },
+        "one_shot": {
+          "requests": 909,
+          "failed": 39,
+          "failed_by_route": [
+            23,
+            16,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 137.626917,
+          "adjustments": 1,
+          "hop_timeouts": 129,
+          "retry_attempts": 113
+        },
+        "feedback": {
+          "requests": 909,
+          "failed": 39,
+          "failed_by_route": [
+            23,
+            16,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 137.626917,
+          "adjustments": 1,
+          "hop_timeouts": 129,
+          "retry_attempts": 113
+        },
+        "guarded": {
+          "requests": 909,
+          "failed": 39,
+          "failed_by_route": [
+            23,
+            16,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 137.626917,
+          "adjustments": 1,
+          "hop_timeouts": 129,
+          "retry_attempts": 113
+        }
+      }
+    },
+    {
+      "case": 2,
+      "scenario": "balanced",
+      "fault": "payment",
+      "traffic_seed": 25002,
+      "sensor_seed": 39502,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:payment": false,
+          "errors:order": true
+        },
+        {
+          "cpu:order": false,
+          "cpu:catalog": true,
+          "errors:inventory": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": true,
+          "errors:order": false,
+          "errors:payment": true
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:payment": true,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 9,
+      "initial_probabilities": {
+        "healthy": 0.04850276915814446,
+        "inventory": 0.01714295955164082,
+        "payment": 0.8858515021320703,
+        "catalog": 0.04850276915814445
+      },
+      "updated_probabilities": {
+        "healthy": 0.0007493983070900331,
+        "inventory": 4.872897704590664e-08,
+        "payment": 0.998501154656843,
+        "catalog": 0.0007493983070900343
+      },
+      "ess": 2.4698431933751177,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 929.2054999968968,
+      "feedback_planning_ms": 1410.5442000145558,
+      "strategies": {
+        "threshold": {
+          "requests": 915,
+          "failed": 30,
+          "failed_by_route": [
+            0,
+            0,
+            30,
+            0
+          ],
+          "successful": 885,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.875,
+          "total_cpu_work_core_seconds": 135.396713,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 104
+        },
+        "one_shot": {
+          "requests": 915,
+          "failed": 30,
+          "failed_by_route": [
+            0,
+            0,
+            30,
+            0
+          ],
+          "successful": 885,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.875,
+          "total_cpu_work_core_seconds": 135.396713,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 104
+        },
+        "feedback": {
+          "requests": 915,
+          "failed": 30,
+          "failed_by_route": [
+            0,
+            0,
+            30,
+            0
+          ],
+          "successful": 885,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.875,
+          "total_cpu_work_core_seconds": 135.396713,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 104
+        },
+        "guarded": {
+          "requests": 915,
+          "failed": 30,
+          "failed_by_route": [
+            0,
+            0,
+            30,
+            0
+          ],
+          "successful": 885,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.875,
+          "total_cpu_work_core_seconds": 135.396713,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 104
+        }
+      }
+    },
+    {
+      "case": 3,
+      "scenario": "balanced",
+      "fault": "catalog",
+      "traffic_seed": 25003,
+      "sensor_seed": 39503,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": true,
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:payment": false,
+          "errors:catalog": true
+        },
+        {
+          "cpu:order": false,
+          "cpu:payment": false,
+          "errors:order": false,
+          "errors:inventory": true
+        },
+        {
+          "errors:order": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.16400536712975336,
+        "inventory": 0.6208774612769232,
+        "payment": 0.051111804463570144,
+        "catalog": 0.1640053671297533
+      },
+      "updated_probabilities": {
+        "healthy": 0.4924029450453552,
+        "inventory": 0.01507863994649948,
+        "payment": 0.00011546996279014973,
+        "catalog": 0.4924029450453551
+      },
+      "ess": 3.2985506865184626,
+      "initial_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "guarded_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.978274299390228,
+      "predicted_harm_probability": 0.01409758279627837,
+      "initial_planning_ms": 1185.1025999931153,
+      "feedback_planning_ms": 1238.0574999842793,
+      "strategies": {
+        "threshold": {
+          "requests": 895,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 895,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 11.135,
+          "total_cpu_work_core_seconds": 123.0655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 895,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 895,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 11.135,
+          "total_cpu_work_core_seconds": 123.0655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 895,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 895,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 10.185,
+          "total_cpu_work_core_seconds": 123.0655,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 895,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 895,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 11.135,
+          "total_cpu_work_core_seconds": 123.0655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 4,
+      "scenario": "call_heavy",
+      "fault": "healthy",
+      "traffic_seed": 25004,
+      "sensor_seed": 39504,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "cpu:payment": false,
+          "cpu:catalog": true,
+          "errors:inventory": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "errors:order": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "errors:order": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.08037111564973162,
+        "inventory": 0.006909112940208241,
+        "payment": 0.8323486557603285,
+        "catalog": 0.08037111564973161
+      },
+      "updated_probabilities": {
+        "healthy": 0.0809300119533339,
+        "inventory": 3.2137072348025604e-06,
+        "payment": 0.8381367623860975,
+        "catalog": 0.0809300119533339
+      },
+      "ess": 5.440536814211746,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1337.9394999938086,
+      "feedback_planning_ms": 1246.6604999790434,
+      "strategies": {
+        "threshold": {
+          "requests": 784,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 784,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 8.05,
+          "total_cpu_work_core_seconds": 107.8,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 784,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 784,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 8.05,
+          "total_cpu_work_core_seconds": 107.8,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 784,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 784,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 8.05,
+          "total_cpu_work_core_seconds": 107.8,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 784,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 784,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 8.05,
+          "total_cpu_work_core_seconds": 107.8,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 5,
+      "scenario": "call_heavy",
+      "fault": "inventory",
+      "traffic_seed": 25005,
+      "sensor_seed": 39505,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:inventory": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:inventory": false
+        },
+        {
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": true,
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": true,
+          "errors:inventory": true,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 7,
+      "initial_probabilities": {
+        "healthy": 0.25000000000000006,
+        "inventory": 0.25,
+        "payment": 0.25,
+        "catalog": 0.25
+      },
+      "updated_probabilities": {
+        "healthy": 0.001991256672771796,
+        "inventory": 0.9969439881161218,
+        "payment": 6.107325824814061e-05,
+        "catalog": 0.00100368195285818
+      },
+      "ess": 2.6108219605453975,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.5312231789553721,
+      "predicted_harm_probability": 3.456343736021145e-05,
+      "initial_planning_ms": 1272.698600019794,
+      "feedback_planning_ms": 1292.926299996907,
+      "strategies": {
+        "threshold": {
+          "requests": 780,
+          "failed": 29,
+          "failed_by_route": [
+            25,
+            4,
+            0,
+            0
+          ],
+          "successful": 751,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.911244,
+          "total_cpu_work_core_seconds": 133.755078,
+          "adjustments": 1,
+          "hop_timeouts": 151,
+          "retry_attempts": 147
+        },
+        "one_shot": {
+          "requests": 780,
+          "failed": 29,
+          "failed_by_route": [
+            25,
+            4,
+            0,
+            0
+          ],
+          "successful": 751,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.911244,
+          "total_cpu_work_core_seconds": 133.755078,
+          "adjustments": 1,
+          "hop_timeouts": 151,
+          "retry_attempts": 147
+        },
+        "feedback": {
+          "requests": 780,
+          "failed": 27,
+          "failed_by_route": [
+            23,
+            4,
+            0,
+            0
+          ],
+          "successful": 753,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.301244,
+          "total_cpu_work_core_seconds": 134.582603,
+          "adjustments": 2,
+          "hop_timeouts": 139,
+          "retry_attempts": 135
+        },
+        "guarded": {
+          "requests": 780,
+          "failed": 29,
+          "failed_by_route": [
+            25,
+            4,
+            0,
+            0
+          ],
+          "successful": 751,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.911244,
+          "total_cpu_work_core_seconds": 133.755078,
+          "adjustments": 1,
+          "hop_timeouts": 151,
+          "retry_attempts": 147
+        }
+      }
+    },
+    {
+      "case": 6,
+      "scenario": "call_heavy",
+      "fault": "payment",
+      "traffic_seed": 25006,
+      "sensor_seed": 39506,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:payment": true,
+          "errors:order": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "errors:order": false,
+          "errors:payment": true
+        },
+        {
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 8,
+      "initial_probabilities": {
+        "healthy": 0.06792173044066924,
+        "inventory": 0.08305663905096551,
+        "payment": 0.781099900067696,
+        "catalog": 0.06792173044066922
+      },
+      "updated_probabilities": {
+        "healthy": 0.0013298734788322493,
+        "inventory": 6.025397203883797e-06,
+        "payment": 0.9983536218260036,
+        "catalog": 0.00031047929796030574
+      },
+      "ess": 3.9158393298435006,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1448.3404999773484,
+      "feedback_planning_ms": 1247.5442999857478,
+      "strategies": {
+        "threshold": {
+          "requests": 824,
+          "failed": 18,
+          "failed_by_route": [
+            0,
+            0,
+            18,
+            0
+          ],
+          "successful": 806,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.891413,
+          "total_cpu_work_core_seconds": 138.421041,
+          "adjustments": 1,
+          "hop_timeouts": 79,
+          "retry_attempts": 61
+        },
+        "one_shot": {
+          "requests": 824,
+          "failed": 18,
+          "failed_by_route": [
+            0,
+            0,
+            18,
+            0
+          ],
+          "successful": 806,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.891413,
+          "total_cpu_work_core_seconds": 138.421041,
+          "adjustments": 1,
+          "hop_timeouts": 79,
+          "retry_attempts": 61
+        },
+        "feedback": {
+          "requests": 824,
+          "failed": 18,
+          "failed_by_route": [
+            0,
+            0,
+            18,
+            0
+          ],
+          "successful": 806,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.891413,
+          "total_cpu_work_core_seconds": 138.421041,
+          "adjustments": 1,
+          "hop_timeouts": 79,
+          "retry_attempts": 61
+        },
+        "guarded": {
+          "requests": 824,
+          "failed": 18,
+          "failed_by_route": [
+            0,
+            0,
+            18,
+            0
+          ],
+          "successful": 806,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.891413,
+          "total_cpu_work_core_seconds": 138.421041,
+          "adjustments": 1,
+          "hop_timeouts": 79,
+          "retry_attempts": 61
+        }
+      }
+    },
+    {
+      "case": 7,
+      "scenario": "call_heavy",
+      "fault": "catalog",
+      "traffic_seed": 25007,
+      "sensor_seed": 39507,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:order": true
+        },
+        {
+          "cpu:order": false,
+          "cpu:catalog": false,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:catalog": true,
+          "errors:order": false
+        },
+        {
+          "cpu:payment": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 5,
+      "initial_probabilities": {
+        "healthy": 0.3469565497881837,
+        "inventory": 0.16056347067817847,
+        "payment": 0.3469565497881839,
+        "catalog": 0.14552342974545396
+      },
+      "updated_probabilities": {
+        "healthy": 0.42440960225119595,
+        "inventory": 0.08227312787099887,
+        "payment": 0.03690518280445182,
+        "catalog": 0.45641208707335346
+      },
+      "ess": 4.127820812988417,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.17559605661319733,
+      "predicted_harm_probability": 0.10072571927322478,
+      "initial_planning_ms": 1418.2845999894198,
+      "feedback_planning_ms": 1397.3324999969918,
+      "strategies": {
+        "threshold": {
+          "requests": 838,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 838,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.835,
+          "total_cpu_work_core_seconds": 126.225,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 838,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 838,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.835,
+          "total_cpu_work_core_seconds": 126.225,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 838,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 838,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.735,
+          "total_cpu_work_core_seconds": 126.225,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 838,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 838,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.835,
+          "total_cpu_work_core_seconds": 126.225,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 8,
+      "scenario": "contention_heavy",
+      "fault": "healthy",
+      "traffic_seed": 25008,
+      "sensor_seed": 39508,
+      "fault_start": 12,
+      "fault_end": 42,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:payment": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": true,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 5,
+      "initial_probabilities": {
+        "healthy": 0.21429668942958827,
+        "inventory": 0.05258305725864136,
+        "payment": 0.5188235638821821,
+        "catalog": 0.21429668942958832
+      },
+      "updated_probabilities": {
+        "healthy": 0.5374325325659016,
+        "inventory": 0.13187252545893763,
+        "payment": 0.03861204384151863,
+        "catalog": 0.2920828981336421
+      },
+      "ess": 3.029217110061732,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.30489459207691105,
+      "predicted_harm_probability": 0.03298239561105949,
+      "initial_planning_ms": 1396.933399984846,
+      "feedback_planning_ms": 1407.1668999968097,
+      "strategies": {
+        "threshold": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.82,
+          "total_cpu_work_core_seconds": 112.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.82,
+          "total_cpu_work_core_seconds": 112.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 13.77,
+          "total_cpu_work_core_seconds": 112.98,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.82,
+          "total_cpu_work_core_seconds": 112.98,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 9,
+      "scenario": "contention_heavy",
+      "fault": "inventory",
+      "traffic_seed": 25009,
+      "sensor_seed": 39509,
+      "fault_start": 12,
+      "fault_end": 42,
+      "fault_multiplier": 5.1,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "errors:order": false
+        },
+        {
+          "errors:payment": false,
+          "errors:catalog": true
+        },
+        {
+          "cpu:payment": false
+        },
+        {
+          "cpu:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 3,
+      "initial_probabilities": {
+        "healthy": 0.2609099350046449,
+        "inventory": 0.43732590529247495,
+        "payment": 0.04085422469823543,
+        "catalog": 0.2609099350046448
+      },
+      "updated_probabilities": {
+        "healthy": 0.3091954003806159,
+        "inventory": 0.5182599059760405,
+        "payment": 0.004503715175617594,
+        "catalog": 0.168040978467726
+      },
+      "ess": 5.7209617715926795,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1327.195899997605,
+      "feedback_planning_ms": 1298.0381000088528,
+      "strategies": {
+        "threshold": {
+          "requests": 912,
+          "failed": 89,
+          "failed_by_route": [
+            42,
+            47,
+            0,
+            0
+          ],
+          "successful": 823,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.910147,
+          "total_cpu_work_core_seconds": 143.696504,
+          "adjustments": 1,
+          "hop_timeouts": 270,
+          "retry_attempts": 223
+        },
+        "one_shot": {
+          "requests": 912,
+          "failed": 89,
+          "failed_by_route": [
+            42,
+            47,
+            0,
+            0
+          ],
+          "successful": 823,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.910147,
+          "total_cpu_work_core_seconds": 143.696504,
+          "adjustments": 1,
+          "hop_timeouts": 270,
+          "retry_attempts": 223
+        },
+        "feedback": {
+          "requests": 912,
+          "failed": 89,
+          "failed_by_route": [
+            42,
+            47,
+            0,
+            0
+          ],
+          "successful": 823,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.910147,
+          "total_cpu_work_core_seconds": 143.696504,
+          "adjustments": 1,
+          "hop_timeouts": 270,
+          "retry_attempts": 223
+        },
+        "guarded": {
+          "requests": 912,
+          "failed": 89,
+          "failed_by_route": [
+            42,
+            47,
+            0,
+            0
+          ],
+          "successful": 823,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.910147,
+          "total_cpu_work_core_seconds": 143.696504,
+          "adjustments": 1,
+          "hop_timeouts": 270,
+          "retry_attempts": 223
+        }
+      }
+    },
+    {
+      "case": 10,
+      "scenario": "contention_heavy",
+      "fault": "payment",
+      "traffic_seed": 25010,
+      "sensor_seed": 39510,
+      "fault_start": 12,
+      "fault_end": 42,
+      "fault_multiplier": 5.1,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:inventory": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:payment": true,
+          "errors:catalog": true
+        },
+        {
+          "cpu:order": true,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "cpu:catalog": true,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": true,
+          "errors:inventory": false
+        }
+      ],
+      "fresh_signals": 10,
+      "initial_probabilities": {
+        "healthy": 0.17173374477383618,
+        "inventory": 0.02166221276905923,
+        "payment": 0.6348702976832682,
+        "catalog": 0.1717337447738363
+      },
+      "updated_probabilities": {
+        "healthy": 0.012790398945386335,
+        "inventory": 4.989242133705183e-07,
+        "payment": 0.0941955226156777,
+        "catalog": 0.8930135795147227
+      },
+      "ess": 2.7688763848326308,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1412.3422999982722,
+      "feedback_planning_ms": 1402.4513000040315,
+      "strategies": {
+        "threshold": {
+          "requests": 862,
+          "failed": 140,
+          "failed_by_route": [
+            0,
+            0,
+            140,
+            0
+          ],
+          "successful": 722,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 6,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 133.732401,
+          "adjustments": 1,
+          "hop_timeouts": 449,
+          "retry_attempts": 309
+        },
+        "one_shot": {
+          "requests": 862,
+          "failed": 140,
+          "failed_by_route": [
+            0,
+            0,
+            140,
+            0
+          ],
+          "successful": 722,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 6,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 133.732401,
+          "adjustments": 1,
+          "hop_timeouts": 449,
+          "retry_attempts": 309
+        },
+        "feedback": {
+          "requests": 862,
+          "failed": 140,
+          "failed_by_route": [
+            0,
+            0,
+            140,
+            0
+          ],
+          "successful": 722,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 6,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 133.732401,
+          "adjustments": 1,
+          "hop_timeouts": 449,
+          "retry_attempts": 309
+        },
+        "guarded": {
+          "requests": 862,
+          "failed": 140,
+          "failed_by_route": [
+            0,
+            0,
+            140,
+            0
+          ],
+          "successful": 722,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 6,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 133.732401,
+          "adjustments": 1,
+          "hop_timeouts": 449,
+          "retry_attempts": 309
+        }
+      }
+    },
+    {
+      "case": 11,
+      "scenario": "contention_heavy",
+      "fault": "catalog",
+      "traffic_seed": 25011,
+      "sensor_seed": 39511,
+      "fault_start": 12,
+      "fault_end": 42,
+      "fault_multiplier": 5.1,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "cpu:catalog": true,
+          "errors:payment": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 10,
+      "initial_probabilities": {
+        "healthy": 0.2390017092486007,
+        "inventory": 0.04385496962934616,
+        "payment": 0.47814161187345217,
+        "catalog": 0.23900170924860087
+      },
+      "updated_probabilities": {
+        "healthy": 0.11770657465312874,
+        "inventory": 0.00026847425937549254,
+        "payment": 0.036163281311819014,
+        "catalog": 0.8458616697756769
+      },
+      "ess": 3.8833692649295797,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1322.305999987293,
+      "feedback_planning_ms": 1391.1705999926198,
+      "strategies": {
+        "threshold": {
+          "requests": 880,
+          "failed": 3,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "successful": 877,
+          "p99_seconds": 6,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.51,
+          "total_cpu_work_core_seconds": 125.563,
+          "adjustments": 1,
+          "hop_timeouts": 22,
+          "retry_attempts": 19
+        },
+        "one_shot": {
+          "requests": 880,
+          "failed": 3,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "successful": 877,
+          "p99_seconds": 6,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.51,
+          "total_cpu_work_core_seconds": 125.563,
+          "adjustments": 1,
+          "hop_timeouts": 22,
+          "retry_attempts": 19
+        },
+        "feedback": {
+          "requests": 880,
+          "failed": 3,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "successful": 877,
+          "p99_seconds": 6,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.51,
+          "total_cpu_work_core_seconds": 125.563,
+          "adjustments": 1,
+          "hop_timeouts": 22,
+          "retry_attempts": 19
+        },
+        "guarded": {
+          "requests": 880,
+          "failed": 3,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "successful": 877,
+          "p99_seconds": 6,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.51,
+          "total_cpu_work_core_seconds": 125.563,
+          "adjustments": 1,
+          "hop_timeouts": 22,
+          "retry_attempts": 19
+        }
+      }
+    },
+    {
+      "case": 12,
+      "scenario": "balanced",
+      "fault": "healthy",
+      "traffic_seed": 25012,
+      "sensor_seed": 39512,
+      "fault_start": 14,
+      "fault_end": 35,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": true,
+          "cpu:payment": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:catalog": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:inventory": true
+        },
+        {
+          "cpu:order": false,
+          "errors:order": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.1129968736042876,
+        "inventory": 0.1129968736042877,
+        "payment": 0.06777579276462674,
+        "catalog": 0.706230460026798
+      },
+      "updated_probabilities": {
+        "healthy": 0.13959647355144988,
+        "inventory": 0.022310193315907223,
+        "payment": 0.08373029589498973,
+        "catalog": 0.7543630372376532
+      },
+      "ess": 3.8742468719989422,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.508681668850163,
+      "predicted_harm_probability": 0.013943870822442112,
+      "initial_planning_ms": 1388.3551000035368,
+      "feedback_planning_ms": 1336.9020000100136,
+      "strategies": {
+        "threshold": {
+          "requests": 867,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 867,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 2.45,
+          "total_cpu_work_core_seconds": 112.0,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 867,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 867,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 9.71,
+          "total_cpu_work_core_seconds": 112.0,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 867,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 867,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 10.945,
+          "total_cpu_work_core_seconds": 112.0,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 867,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 867,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 9.71,
+          "total_cpu_work_core_seconds": 112.0,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 13,
+      "scenario": "balanced",
+      "fault": "inventory",
+      "traffic_seed": 25013,
+      "sensor_seed": 39513,
+      "fault_start": 14,
+      "fault_end": 35,
+      "fault_multiplier": 3.1,
+      "alert_windows": [
+        {
+          "cpu:payment": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": false
+        },
+        {
+          "cpu:order": true,
+          "cpu:payment": true,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:inventory": true,
+          "errors:payment": true,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 9,
+      "initial_probabilities": {
+        "healthy": 0.3029591249280367,
+        "inventory": 0.28200345423143414,
+        "payment": 0.30295912492803667,
+        "catalog": 0.1120782959124924
+      },
+      "updated_probabilities": {
+        "healthy": 0.14924879162476848,
+        "inventory": 0.6779083364231466,
+        "payment": 0.1506198424548238,
+        "catalog": 0.02222302949726106
+      },
+      "ess": 5.434052893761234,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.6649631738507651,
+      "predicted_harm_probability": 0.11296488184111785,
+      "initial_planning_ms": 1356.8550000200048,
+      "feedback_planning_ms": 1244.1969999927096,
+      "strategies": {
+        "threshold": {
+          "requests": 878,
+          "failed": 8,
+          "failed_by_route": [
+            1,
+            7,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.957816,
+          "total_cpu_work_core_seconds": 138.300205,
+          "adjustments": 1,
+          "hop_timeouts": 89,
+          "retry_attempts": 82
+        },
+        "one_shot": {
+          "requests": 878,
+          "failed": 8,
+          "failed_by_route": [
+            1,
+            7,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.957816,
+          "total_cpu_work_core_seconds": 138.300205,
+          "adjustments": 1,
+          "hop_timeouts": 89,
+          "retry_attempts": 82
+        },
+        "feedback": {
+          "requests": 878,
+          "failed": 6,
+          "failed_by_route": [
+            1,
+            5,
+            0,
+            0
+          ],
+          "successful": 872,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.957816,
+          "total_cpu_work_core_seconds": 139.279333,
+          "adjustments": 2,
+          "hop_timeouts": 84,
+          "retry_attempts": 79
+        },
+        "guarded": {
+          "requests": 878,
+          "failed": 8,
+          "failed_by_route": [
+            1,
+            7,
+            0,
+            0
+          ],
+          "successful": 870,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.957816,
+          "total_cpu_work_core_seconds": 138.300205,
+          "adjustments": 1,
+          "hop_timeouts": 89,
+          "retry_attempts": 82
+        }
+      }
+    },
+    {
+      "case": 14,
+      "scenario": "balanced",
+      "fault": "payment",
+      "traffic_seed": 25014,
+      "sensor_seed": 39514,
+      "fault_start": 14,
+      "fault_end": 35,
+      "fault_multiplier": 3.1,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:catalog": true
+        },
+        {
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "errors:order": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false
+        }
+      ],
+      "fresh_signals": 9,
+      "initial_probabilities": {
+        "healthy": 0.28196721311475414,
+        "inventory": 0.1540983606557377,
+        "payment": 0.2819672131147541,
+        "catalog": 0.2819672131147541
+      },
+      "updated_probabilities": {
+        "healthy": 0.07666592515851789,
+        "inventory": 9.671845417487885e-06,
+        "payment": 0.881658139322957,
+        "catalog": 0.041666263673107544
+      },
+      "ess": 4.976406948255106,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 1.653043453355565,
+      "predicted_harm_probability": 9.671845417487885e-06,
+      "initial_planning_ms": 1221.6308000206482,
+      "feedback_planning_ms": 1191.9934999896213,
+      "strategies": {
+        "threshold": {
+          "requests": 894,
+          "failed": 87,
+          "failed_by_route": [
+            0,
+            0,
+            87,
+            0
+          ],
+          "successful": 807,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 6.0,
+          "total_cpu_work_core_seconds": 124.211002,
+          "adjustments": 1,
+          "hop_timeouts": 313,
+          "retry_attempts": 226
+        },
+        "one_shot": {
+          "requests": 894,
+          "failed": 63,
+          "failed_by_route": [
+            0,
+            0,
+            63,
+            0
+          ],
+          "successful": 831,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.51377,
+          "total_cpu_work_core_seconds": 132.92768,
+          "adjustments": 1,
+          "hop_timeouts": 267,
+          "retry_attempts": 204
+        },
+        "feedback": {
+          "requests": 894,
+          "failed": 54,
+          "failed_by_route": [
+            0,
+            0,
+            54,
+            0
+          ],
+          "successful": 840,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.59377,
+          "total_cpu_work_core_seconds": 135.341233,
+          "adjustments": 2,
+          "hop_timeouts": 237,
+          "retry_attempts": 183
+        },
+        "guarded": {
+          "requests": 894,
+          "failed": 63,
+          "failed_by_route": [
+            0,
+            0,
+            63,
+            0
+          ],
+          "successful": 831,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.51377,
+          "total_cpu_work_core_seconds": 132.92768,
+          "adjustments": 1,
+          "hop_timeouts": 267,
+          "retry_attempts": 204
+        }
+      }
+    },
+    {
+      "case": 15,
+      "scenario": "balanced",
+      "fault": "catalog",
+      "traffic_seed": 25015,
+      "sensor_seed": 39515,
+      "fault_start": 14,
+      "fault_end": 35,
+      "fault_multiplier": 3.1,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:order": false
+        },
+        {
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "cpu:catalog": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:payment": true,
+          "cpu:catalog": true
+        },
+        {
+          "cpu:order": false,
+          "errors:inventory": false
+        }
+      ],
+      "fresh_signals": 4,
+      "initial_probabilities": {
+        "healthy": 0.05433670248725989,
+        "inventory": 0.0401096245240309,
+        "payment": 0.28068159438522056,
+        "catalog": 0.6248720786034886
+      },
+      "updated_probabilities": {
+        "healthy": 0.010837037829102432,
+        "inventory": 0.0011605863757155146,
+        "payment": 0.09241687586503346,
+        "catalog": 0.8955854999301487
+      },
+      "ess": 3.6359906124818924,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "move",
+      "predicted_failure_reduction": 2.548515433041464,
+      "predicted_harm_probability": 0.06945773019573953,
+      "initial_planning_ms": 1376.9390999805182,
+      "feedback_planning_ms": 1392.2347000043374,
+      "strategies": {
+        "threshold": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.44,
+          "total_cpu_work_core_seconds": 125.609,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.44,
+          "total_cpu_work_core_seconds": 125.609,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 11.56,
+          "total_cpu_work_core_seconds": 125.609,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 913,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 913,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 11.56,
+          "total_cpu_work_core_seconds": 125.609,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 16,
+      "scenario": "call_heavy",
+      "fault": "healthy",
+      "traffic_seed": 25016,
+      "sensor_seed": 39516,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:order": false,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:catalog": true
+        },
+        {
+          "cpu:order": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false
+        }
+      ],
+      "fresh_signals": 5,
+      "initial_probabilities": {
+        "healthy": 0.2772907606102333,
+        "inventory": 0.1681277181693002,
+        "payment": 0.2772907606102332,
+        "catalog": 0.2772907606102332
+      },
+      "updated_probabilities": {
+        "healthy": 0.3918866396834543,
+        "inventory": 0.0020561152246921927,
+        "payment": 0.21417060540839938,
+        "catalog": 0.39188663968345416
+      },
+      "ess": 4.731858929498159,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.1314367543841033,
+      "predicted_harm_probability": 0.0020561152246921927,
+      "initial_planning_ms": 1233.3377999893855,
+      "feedback_planning_ms": 1160.2263000095263,
+      "strategies": {
+        "threshold": {
+          "requests": 825,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 825,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 2.94,
+          "total_cpu_work_core_seconds": 115.655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 825,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 825,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.1,
+          "total_cpu_work_core_seconds": 115.655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 825,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 825,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 10.635,
+          "total_cpu_work_core_seconds": 115.655,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 825,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 825,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.1,
+          "total_cpu_work_core_seconds": 115.655,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 17,
+      "scenario": "call_heavy",
+      "fault": "inventory",
+      "traffic_seed": 25017,
+      "sensor_seed": 39517,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:inventory": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false
+        },
+        {
+          "cpu:inventory": true
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": true,
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:payment": false,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 7,
+      "initial_probabilities": {
+        "healthy": 0.34564305684995345,
+        "inventory": 0.2786579683131407,
+        "payment": 0.3456430568499534,
+        "catalog": 0.030055917986952497
+      },
+      "updated_probabilities": {
+        "healthy": 0.009285811526883861,
+        "inventory": 0.99005466465706,
+        "payment": 0.00036304487263853357,
+        "catalog": 0.00029647894341752696
+      },
+      "ess": 3.856556789589904,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.8007406516072919,
+      "predicted_harm_probability": 0.00020030061938677718,
+      "initial_planning_ms": 1335.9764000051655,
+      "feedback_planning_ms": 1181.227900000522,
+      "strategies": {
+        "threshold": {
+          "requests": 821,
+          "failed": 38,
+          "failed_by_route": [
+            27,
+            11,
+            0,
+            0
+          ],
+          "successful": 783,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.029534,
+          "total_cpu_work_core_seconds": 132.854291,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 123
+        },
+        "one_shot": {
+          "requests": 821,
+          "failed": 38,
+          "failed_by_route": [
+            27,
+            11,
+            0,
+            0
+          ],
+          "successful": 783,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.029534,
+          "total_cpu_work_core_seconds": 132.854291,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 123
+        },
+        "feedback": {
+          "requests": 821,
+          "failed": 38,
+          "failed_by_route": [
+            27,
+            11,
+            0,
+            0
+          ],
+          "successful": 783,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.674534,
+          "total_cpu_work_core_seconds": 132.854291,
+          "adjustments": 2,
+          "hop_timeouts": 134,
+          "retry_attempts": 123
+        },
+        "guarded": {
+          "requests": 821,
+          "failed": 38,
+          "failed_by_route": [
+            27,
+            11,
+            0,
+            0
+          ],
+          "successful": 783,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.029534,
+          "total_cpu_work_core_seconds": 132.854291,
+          "adjustments": 1,
+          "hop_timeouts": 134,
+          "retry_attempts": 123
+        }
+      }
+    },
+    {
+      "case": 18,
+      "scenario": "call_heavy",
+      "fault": "payment",
+      "traffic_seed": 25018,
+      "sensor_seed": 39518,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "cpu:catalog": false
+        },
+        {
+          "errors:payment": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false
+        },
+        {
+          "cpu:order": true,
+          "errors:order": false,
+          "errors:inventory": false
+        },
+        {
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:payment": true,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 7,
+      "initial_probabilities": {
+        "healthy": 0.3485616106436407,
+        "inventory": 0.2725670734393586,
+        "payment": 0.34856161064364066,
+        "catalog": 0.030309705273360087
+      },
+      "updated_probabilities": {
+        "healthy": 0.16596798790483897,
+        "inventory": 0.0002564360914473674,
+        "payment": 0.8258883207645554,
+        "catalog": 0.007887255239158172
+      },
+      "ess": 4.637814398591555,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.2785265844029823,
+      "predicted_harm_probability": 0.0002564360914473674,
+      "initial_planning_ms": 1318.329600006109,
+      "feedback_planning_ms": 1173.612700018566,
+      "strategies": {
+        "threshold": {
+          "requests": 790,
+          "failed": 8,
+          "failed_by_route": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "successful": 782,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.725,
+          "total_cpu_work_core_seconds": 125.114344,
+          "adjustments": 1,
+          "hop_timeouts": 54,
+          "retry_attempts": 46
+        },
+        "one_shot": {
+          "requests": 790,
+          "failed": 8,
+          "failed_by_route": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "successful": 782,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.725,
+          "total_cpu_work_core_seconds": 125.114344,
+          "adjustments": 1,
+          "hop_timeouts": 54,
+          "retry_attempts": 46
+        },
+        "feedback": {
+          "requests": 790,
+          "failed": 8,
+          "failed_by_route": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "successful": 782,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 13.06,
+          "total_cpu_work_core_seconds": 125.114344,
+          "adjustments": 2,
+          "hop_timeouts": 54,
+          "retry_attempts": 46
+        },
+        "guarded": {
+          "requests": 790,
+          "failed": 8,
+          "failed_by_route": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "successful": 782,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.725,
+          "total_cpu_work_core_seconds": 125.114344,
+          "adjustments": 1,
+          "hop_timeouts": 54,
+          "retry_attempts": 46
+        }
+      }
+    },
+    {
+      "case": 19,
+      "scenario": "call_heavy",
+      "fault": "catalog",
+      "traffic_seed": 25019,
+      "sensor_seed": 39519,
+      "fault_start": 11,
+      "fault_end": 28,
+      "fault_multiplier": 3.45,
+      "alert_windows": [
+        {
+          "cpu:payment": false,
+          "cpu:catalog": false,
+          "errors:order": false
+        },
+        {
+          "cpu:inventory": true,
+          "cpu:catalog": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:order": false,
+          "errors:inventory": false
+        },
+        {
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": false,
+          "errors:inventory": true
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.4623428756205974,
+        "inventory": 0.023374260648159638,
+        "payment": 0.05193998811064578,
+        "catalog": 0.4623428756205973
+      },
+      "updated_probabilities": {
+        "healthy": 0.49738020980185754,
+        "inventory": 0.0003807880704639083,
+        "payment": 0.004858792325821041,
+        "catalog": 0.49738020980185743
+      },
+      "ess": 3.233736448644874,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.11368325272052947,
+      "predicted_harm_probability": 0.004028705752002941,
+      "initial_planning_ms": 1226.669999974547,
+      "feedback_planning_ms": 1218.9727999793831,
+      "strategies": {
+        "threshold": {
+          "requests": 822,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 822,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.455,
+          "total_cpu_work_core_seconds": 120.3765,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 822,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 822,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.455,
+          "total_cpu_work_core_seconds": 120.3765,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 822,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 822,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.18,
+          "total_cpu_work_core_seconds": 120.3765,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 822,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 822,
+          "p99_seconds": 3,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.455,
+          "total_cpu_work_core_seconds": 120.3765,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 20,
+      "scenario": "contention_heavy",
+      "fault": "healthy",
+      "traffic_seed": 25020,
+      "sensor_seed": 39520,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 1,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:inventory": false,
+          "errors:inventory": false
+        },
+        {
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": true,
+          "cpu:payment": false,
+          "cpu:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:payment": true,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 8,
+      "initial_probabilities": {
+        "healthy": 0.39668049723588383,
+        "inventory": 0.027324706572486226,
+        "payment": 0.3966804972358837,
+        "catalog": 0.17931429895574613
+      },
+      "updated_probabilities": {
+        "healthy": 0.8444113981744426,
+        "inventory": 0.010664529439244782,
+        "payment": 0.01626172786475783,
+        "catalog": 0.1286623445215548
+      },
+      "ess": 1.3862086602068215,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.007128335939545316,
+      "predicted_harm_probability": 0.004065431966189458,
+      "initial_planning_ms": 1380.4485999862663,
+      "feedback_planning_ms": 1211.0871000040788,
+      "strategies": {
+        "threshold": {
+          "requests": 901,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 901,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.325,
+          "total_cpu_work_core_seconds": 110.825,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 901,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 901,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.325,
+          "total_cpu_work_core_seconds": 110.825,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 901,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 901,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.585,
+          "total_cpu_work_core_seconds": 110.825,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 901,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 901,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": null,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 14.325,
+          "total_cpu_work_core_seconds": 110.825,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    },
+    {
+      "case": 21,
+      "scenario": "contention_heavy",
+      "fault": "inventory",
+      "traffic_seed": 25021,
+      "sensor_seed": 39521,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:payment": false
+        },
+        {
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:inventory": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:catalog": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": true,
+          "cpu:payment": false
+        }
+      ],
+      "fresh_signals": 6,
+      "initial_probabilities": {
+        "healthy": 0.26861890119536014,
+        "inventory": 0.15506439130519042,
+        "payment": 0.3494117326602859,
+        "catalog": 0.22690497483916353
+      },
+      "updated_probabilities": {
+        "healthy": 0.15829329342704665,
+        "inventory": 0.7127534564772428,
+        "payment": 0.019977393111331135,
+        "catalog": 0.10897585698437944
+      },
+      "ess": 6.421044589669701,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "move",
+      "predicted_failure_reduction": 2.5821231058473515,
+      "predicted_harm_probability": 0.10907157517098545,
+      "initial_planning_ms": 1399.6708000195213,
+      "feedback_planning_ms": 1213.8151999970432,
+      "strategies": {
+        "threshold": {
+          "requests": 858,
+          "failed": 18,
+          "failed_by_route": [
+            8,
+            10,
+            0,
+            0
+          ],
+          "successful": 840,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.645591,
+          "total_cpu_work_core_seconds": 130.007007,
+          "adjustments": 1,
+          "hop_timeouts": 78,
+          "retry_attempts": 68
+        },
+        "one_shot": {
+          "requests": 858,
+          "failed": 24,
+          "failed_by_route": [
+            12,
+            12,
+            0,
+            0
+          ],
+          "successful": 834,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.785,
+          "total_cpu_work_core_seconds": 126.843165,
+          "adjustments": 1,
+          "hop_timeouts": 85,
+          "retry_attempts": 73
+        },
+        "feedback": {
+          "requests": 858,
+          "failed": 22,
+          "failed_by_route": [
+            11,
+            11,
+            0,
+            0
+          ],
+          "successful": 836,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 13.265,
+          "total_cpu_work_core_seconds": 128.246018,
+          "adjustments": 2,
+          "hop_timeouts": 83,
+          "retry_attempts": 72
+        },
+        "guarded": {
+          "requests": 858,
+          "failed": 22,
+          "failed_by_route": [
+            11,
+            11,
+            0,
+            0
+          ],
+          "successful": 836,
+          "p99_seconds": 8,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 13.265,
+          "total_cpu_work_core_seconds": 128.246018,
+          "adjustments": 2,
+          "hop_timeouts": 83,
+          "retry_attempts": 72
+        }
+      }
+    },
+    {
+      "case": 22,
+      "scenario": "contention_heavy",
+      "fault": "payment",
+      "traffic_seed": 25022,
+      "sensor_seed": 39522,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:order": false,
+          "cpu:catalog": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": true,
+          "cpu:inventory": false,
+          "errors:inventory": false,
+          "errors:catalog": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:payment": true,
+          "errors:catalog": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:payment": true,
+          "errors:order": true,
+          "errors:payment": true
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:order": false,
+          "errors:payment": true,
+          "errors:catalog": false
+        }
+      ],
+      "fresh_signals": 10,
+      "initial_probabilities": {
+        "healthy": 0.14570165384725792,
+        "inventory": 0.14570165384725803,
+        "payment": 0.6259224109152605,
+        "catalog": 0.08267428139022362
+      },
+      "updated_probabilities": {
+        "healthy": 0.002366052876609202,
+        "inventory": 0.00013545624374456048,
+        "payment": 0.9962992765738741,
+        "catalog": 0.0011992143057722436
+      },
+      "ess": 3.146789275609689,
+      "initial_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": "keep_is_best",
+      "predicted_failure_reduction": 0.0,
+      "predicted_harm_probability": 0,
+      "initial_planning_ms": 1449.718199990457,
+      "feedback_planning_ms": 1198.1890000170097,
+      "strategies": {
+        "threshold": {
+          "requests": 876,
+          "failed": 59,
+          "failed_by_route": [
+            0,
+            0,
+            59,
+            0
+          ],
+          "successful": 817,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 128.609473,
+          "adjustments": 1,
+          "hop_timeouts": 206,
+          "retry_attempts": 147
+        },
+        "one_shot": {
+          "requests": 876,
+          "failed": 59,
+          "failed_by_route": [
+            0,
+            0,
+            59,
+            0
+          ],
+          "successful": 817,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 128.609473,
+          "adjustments": 1,
+          "hop_timeouts": 206,
+          "retry_attempts": 147
+        },
+        "feedback": {
+          "requests": 876,
+          "failed": 59,
+          "failed_by_route": [
+            0,
+            0,
+            59,
+            0
+          ],
+          "successful": 817,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 128.609473,
+          "adjustments": 1,
+          "hop_timeouts": 206,
+          "retry_attempts": 147
+        },
+        "guarded": {
+          "requests": 876,
+          "failed": 59,
+          "failed_by_route": [
+            0,
+            0,
+            59,
+            0
+          ],
+          "successful": 817,
+          "p99_seconds": 7,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 16.0,
+          "total_cpu_work_core_seconds": 128.609473,
+          "adjustments": 1,
+          "hop_timeouts": 206,
+          "retry_attempts": 147
+        }
+      }
+    },
+    {
+      "case": 23,
+      "scenario": "contention_heavy",
+      "fault": "catalog",
+      "traffic_seed": 25023,
+      "sensor_seed": 39523,
+      "fault_start": 13,
+      "fault_end": 32,
+      "fault_multiplier": 4.3,
+      "alert_windows": [
+        {
+          "cpu:payment": true
+        },
+        {
+          "cpu:catalog": false,
+          "errors:payment": false
+        },
+        {
+          "errors:payment": false
+        },
+        {
+          "cpu:order": false,
+          "cpu:inventory": false,
+          "cpu:payment": true,
+          "errors:payment": false
+        },
+        {
+          "cpu:catalog": false,
+          "errors:order": false,
+          "errors:payment": false
+        }
+      ],
+      "fresh_signals": 7,
+      "initial_probabilities": {
+        "healthy": 0.29582309582309585,
+        "inventory": 0.2958230958230958,
+        "payment": 0.11253071253071256,
+        "catalog": 0.2958230958230958
+      },
+      "updated_probabilities": {
+        "healthy": 0.4726404636766759,
+        "inventory": 0.05316327553003215,
+        "payment": 0.001555797116616275,
+        "catalog": 0.4726404636766758
+      },
+      "ess": 3.5666154229168767,
+      "initial_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "proposed_allocation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "guarded_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "threshold_allocation": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "reason": "small_expected_gain",
+      "predicted_failure_reduction": 0.04122715553336409,
+      "predicted_harm_probability": 0.014846615999124313,
+      "initial_planning_ms": 1370.5259999842383,
+      "feedback_planning_ms": 1591.215899999952,
+      "strategies": {
+        "threshold": {
+          "requests": 903,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 903,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.59,
+          "total_cpu_work_core_seconds": 119.52,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "one_shot": {
+          "requests": 903,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 903,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.59,
+          "total_cpu_work_core_seconds": 119.52,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "feedback": {
+          "requests": 903,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 903,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 12.7,
+          "total_cpu_work_core_seconds": 119.52,
+          "adjustments": 2,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        },
+        "guarded": {
+          "requests": 903,
+          "failed": 0,
+          "failed_by_route": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "successful": 903,
+          "p99_seconds": 2,
+          "recovery_seconds_after_fault_end": 4,
+          "extra_granted_core_seconds": 16.0,
+          "extra_used_core_seconds": 15.59,
+          "total_cpu_work_core_seconds": 119.52,
+          "adjustments": 1,
+          "hop_timeouts": 0,
+          "retry_attempts": 0
+        }
+      }
+    }
+  ]
+}

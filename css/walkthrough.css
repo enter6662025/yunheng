@@ -17,6 +17,22 @@
 .qw-body>div{padding:clamp(22px,2.3vw,40px);display:flex;flex-direction:column;justify-content:center;min-width:0}
 .qw-body p{color:#cadcf3;font-size:1em}
 .qw-explain{background:linear-gradient(115deg,#153d6c77,#0a5c8659);border-left:1px solid var(--line)}
+#qw .qw-explain {
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+}
+#qw .qw-explain::before {
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:var(--qw-explain-photo, none) center 56% / cover no-repeat;
+ opacity:.17;
+ filter:saturate(.58);
+ mask-image:radial-gradient(ellipse at 88% 83%,#000 4%,#000b 29%,transparent 77%);
+}
 #qw-kind{font-weight:650;color:var(--ice);letter-spacing:.04em}
 .qw-explain h3{font-size:clamp(24px,2.05vw,36px);line-height:1.32;color:#fff;margin:.5em 0}
 #qw-result{margin-top:1.2em;padding-top:1em;border-top:1px solid var(--line);color:#cee6f9}

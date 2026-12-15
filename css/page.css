@@ -55,30 +55,30 @@
 .zflow a:hover b{color:var(--blue)}
 
 /* The photos feather into the white margins. Nothing shows through the instrument panel. */
-.zpage[data-page]{position:relative;isolation:isolate;background:white;color:#112f52}
-.zpage[data-page]::before,.zpage[data-page]::after{
+.zpage:is([data-page],.algorithm-body){position:relative;isolation:isolate;background:white;color:#112f52}
+.zpage:is([data-page],.algorithm-body)::before,.zpage:is([data-page],.algorithm-body)::after{
  content:'';position:absolute;pointer-events:none;z-index:-1;background-repeat:no-repeat;
  background-size:cover;filter:saturate(.82)
 }
-.zpage[data-page]::before{
+.zpage:is([data-page],.algorithm-body)::before{
  right:0;top:0;width:48%;height:100%;
  background-image:var(--right-photo);background-position:38% center;
  mask-image:radial-gradient(ellipse 96% 41% at 97% 0%,#000 12%,transparent 99%),
  radial-gradient(ellipse 40% 78% at 100% 38%,#000 10%,transparent 90%);
  opacity:.32
 }
-.zpage[data-page]::after{
+.zpage:is([data-page],.algorithm-body)::after{
  bottom:0;left:0;width:33%;height:57%;
  background-image:var(--left-photo);background-position:30% 60%;
  mask-image:radial-gradient(ellipse 94% 99% at 0 96%,#000 13%,transparent 99%);opacity:.28
 }
-.zpage[data-page] .ztop .zlink{color:#134e8d;background:#fffffff0;border:1px solid #c3d6ea;padding:8px 18px;border-radius:8px}
-.zpage[data-page] .ztop .zlink:hover{background:#eff7ff;text-decoration:none}
-.zpage[data-page] .ztoolbar .zlink{color:var(--blue)}
-.zpage[data-page] .zbtn{background:#0c66c6;border-color:#65c5ff88}
-.zpage[data-page] .zbtn:not(:disabled):hover{background:#167bde}
-.zpage[data-page] .zfoot{--slate:#415d77;text-shadow:0 0 5px white,0 0 10px white}
-.zpage[data-page] .zpanel{
+.zpage:is([data-page],.algorithm-body) .ztop .zlink{color:#134e8d;background:#fffffff0;border:1px solid #c3d6ea;padding:8px 18px;border-radius:8px}
+.zpage:is([data-page],.algorithm-body) .ztop .zlink:hover{background:#eff7ff;text-decoration:none}
+.zpage:is([data-page],.algorithm-body) .ztoolbar .zlink{color:var(--blue)}
+.zpage:is([data-page],.algorithm-body) .zbtn{background:#0c66c6;border-color:#65c5ff88}
+.zpage:is([data-page],.algorithm-body) .zbtn:not(:disabled):hover{background:#167bde}
+.zpage:is([data-page],.algorithm-body) .zfoot{--slate:#415d77;text-shadow:0 0 5px white,0 0 10px white}
+.zpage:is([data-page],.algorithm-body) .zpanel{
  --navy:#f3f9ff;--blue:#66ddff;--gold:#ffc375;--slate:#bfd2eb;--red:#ff9686;--mint:#73ffdb;--line:#86cafd38;
  color:var(--navy)
 }
@@ -107,20 +107,20 @@
 .transfer i{color:var(--blue);font-size:1.75em;font-style:normal}
 .transfer span:last-child b{color:var(--blue)}
 @media(min-width:801px) and (max-height:750px){
-.zpage[data-page] .zdeskgrid .zwhy{min-height:14.8em}
-.zpage[data-page] .zdata section{padding-block:9px}
-.zpage[data-page] .zmarks button{padding-block:6px}
-.zpage[data-page] .ztransport{padding-block:7px}
+.zpage:is([data-page],.algorithm-body) .zdeskgrid .zwhy{min-height:14.8em}
+.zpage:is([data-page],.algorithm-body) .zdata section{padding-block:9px}
+.zpage:is([data-page],.algorithm-body) .zmarks button{padding-block:6px}
+.zpage:is([data-page],.algorithm-body) .ztransport{padding-block:7px}
 }
 @media(max-width:800px){
-.zpage[data-page]::before{height:380px;width:60%;opacity:.2}
-.zpage[data-page]::after{height:270px;width:55%;opacity:.16}
-.zpage[data-page] .ztop .zlink{padding:4px 10px;font-size:14px}
+.zpage:is([data-page],.algorithm-body)::before{height:380px;width:60%;opacity:.2}
+.zpage:is([data-page],.algorithm-body)::after{height:270px;width:55%;opacity:.16}
+.zpage:is([data-page],.algorithm-body) .ztop .zlink{padding:4px 10px;font-size:14px}
 .zcase .zsvc:after{top:7px;right:7px;width:4px;height:4px}
-.zpage[data-page] #zkpi strong{font-size:18px}
-.zpage[data-page] .zexplain{border:0;border-top:1px solid var(--line)}
-.zpage[data-page] .zexplain #case-stats div{gap:3px;font-size:14px}
-.zpage[data-page] .zwhy{padding-inline:5%}
+.zpage:is([data-page],.algorithm-body) #zkpi strong{font-size:18px}
+.zpage:is([data-page],.algorithm-body) .zexplain{border:0;border-top:1px solid var(--line)}
+.zpage:is([data-page],.algorithm-body) .zexplain #case-stats div{gap:3px;font-size:14px}
+.zpage:is([data-page],.algorithm-body) .zwhy{padding-inline:5%}
 }
 .ztop,.zsub,.ztoolbar,.ztransport,.zfoot,.zexplain #case-stats div{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .ztop{align-items:flex-end;margin-bottom:clamp(18px,3vh,32px)}
@@ -243,9 +243,9 @@
 #zdialog h2{font-size:clamp(22px,2.1vw,32px)}
 #zdialog{width:780px}
 @media(min-width:1500px) and (min-height:950px){
- .zpage[data-page] .zshell{width:min(1392px,90%)}
- .zpage[data-page] .ztop{margin-bottom:34px}
- .zpage[data-page]{padding-top:5.4vh}
+ .zpage:is([data-page],.algorithm-body) .zshell{width:min(1392px,90%)}
+ .zpage:is([data-page],.algorithm-body) .ztop{margin-bottom:34px}
+ .zpage:is([data-page],.algorithm-body){padding-top:5.4vh}
  .zcase .zsvc{padding-block:3.1vh}
  .zcase .zsvc svg{width:38px;height:38px}
  .zcase .zexplain #case-stats div{padding-block:13px}
